@@ -1,0 +1,201 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "20605b1c-bb84-4e16-9da5-43e95263ae80",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "japan_expenses"
+      ],
+      "writes": [
+        "s|sch|japan_expenses",
+        "n|sch|japan_expenses",
+        "e|sch|japan_expenses"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "japan_expenses",
+        "categories"
+      ],
+      "writes": [
+        "s|tbl|japan_expenses.categories",
+        "n|tbl|japan_expenses.categories",
+        "e|tbl|japan_expenses.categories",
+        "n|rel|japan_expenses.categories",
+        "n|type|japan_expenses.categories",
+        "n|rel|japan_expenses.categories_pkey",
+        "n|rel|japan_expenses.categories_user_id_name_unique"
+      ],
+      "reads": [
+        "n|sch|japan_expenses"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "japan_expenses",
+        "categories"
+      ],
+      "writes": [
+        "s|fk|japan_expenses.categories.categories_user_id_users_id_fkey",
+        "n|fk|japan_expenses.categories.categories_user_id_users_id_fkey",
+        "e|fk|japan_expenses.categories.categories_user_id_users_id_fkey",
+        "n|con|japan_expenses.categories.categories_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|japan_expenses.categories",
+        "n|sch|japan_expenses",
+        "n|tbl|auth.users",
+        "n|sch|auth",
+        "n|col|japan_expenses.categories.user_id",
+        "n|col|auth.users.id",
+        "e|uniqueness|auth.users.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "japan_expenses",
+        "categories"
+      ],
+      "writes": [
+        "s|pol|japan_expenses.categories.categories_owner",
+        "n|pol|japan_expenses.categories.categories_owner",
+        "e|pol|japan_expenses.categories.categories_owner"
+      ],
+      "reads": [
+        "n|tbl|japan_expenses.categories",
+        "n|sch|japan_expenses",
+        "n|role|authenticated",
+        "e|rls|japan_expenses.categories"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "name": "japan_expenses",
+      "entityType": "schemas"
+    },
+    {
+      "schema": "japan_expenses",
+      "name": "categories",
+      "isRlsEnabled": true,
+      "entityType": "tables"
+    },
+    {
+      "schema": "japan_expenses",
+      "table": "categories",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "japan_expenses",
+      "table": "categories",
+      "name": "name",
+      "type": "varchar(60)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "japan_expenses",
+      "table": "categories",
+      "name": "is_fixed_cost",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "japan_expenses",
+      "table": "categories",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "japan_expenses",
+      "table": "categories",
+      "name": "categories_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "auth",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "japan_expenses",
+      "table": "categories",
+      "name": "categories_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "japan_expenses",
+      "table": "categories",
+      "name": "categories_user_id_name_unique",
+      "nameExplicit": false,
+      "columns": [
+        "user_id",
+        "name"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "japan_expenses",
+      "table": "categories",
+      "name": "categories_owner",
+      "as": "PERMISSIVE",
+      "for": "ALL",
+      "roles": [
+        "authenticated"
+      ],
+      "using": "\"japan_expenses\".\"categories\".\"user_id\" = (select auth.uid())",
+      "withCheck": "\"japan_expenses\".\"categories\".\"user_id\" = (select auth.uid())",
+      "entityType": "policies"
+    }
+  ]
+}
