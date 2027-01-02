@@ -22,7 +22,7 @@ export default function LoginForm() {
 
       <form className="h-fit w-full rounded-2xl bg-cyan-50 p-5" action={action}>
         <Field className="mb-2" color="red">
-          <FieldLabel htmlFor="email">E-mail</FieldLabel>
+          <FieldLabel htmlFor="in-email">E-mail</FieldLabel>
           <Input
             id="in-email"
             type="email"
